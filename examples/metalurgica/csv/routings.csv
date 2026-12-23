@@ -1,0 +1,5 @@
+item,work_center,setup_hours,run_hours_per_unit
+BRA-220,CORTE,1.0,0.05
+BRA-220,SOLDA,1.5,0.20
+BASE-210,CORTE,1.0,0.04
+BASE-210,DOBRA,2.0,0.10

@@ -1,0 +1,5 @@
+parent,child,quantity,scrap
+SUP-200,BASE-210,1,
+SUP-200,BRA-220,2,
+BRA-220,BAR-910,0.8,0.05
+BASE-210,CHP-920,1,

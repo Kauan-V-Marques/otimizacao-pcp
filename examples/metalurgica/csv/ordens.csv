@@ -1,0 +1,7 @@
+job,seq,machine,duration,due,weight,release
+OP-A,1,CORTE,3,10,1,0
+OP-A,2,DOBRA,2,10,1,0
+OP-B,1,DOBRA,4,8,2,0
+OP-B,2,SOLDA,3,8,2,0
+OP-C,1,CORTE,2,12,1,1
+OP-C,2,SOLDA,4,12,1,1

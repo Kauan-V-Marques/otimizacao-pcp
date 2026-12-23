@@ -1,0 +1,50 @@
+# Synthetic metalworking scenario (fictitious items, quantities and costs).
+# Two shelf brackets share a welded arm; purchased steel bar, sheet and screws.
+periods: 8
+period_label: week
+
+items:
+  - {code: SUP-200, description: "Shelf bracket (assembled, painted)", lead_time: 1, on_hand: 20, lot: {rule: L4L}}
+  - {code: CAN-300, description: "Reinforced angle bracket", lead_time: 1, on_hand: 0,
+     lot: {rule: FOQ, quantity: 60}}
+  - {code: BRA-220, description: "Welded arm", lead_time: 1, on_hand: 160, safety_stock: 10,
+     lot: {rule: WW, setup_cost: 120, holding_cost: 0.40}}
+  - {code: BASE-210, description: "Bent base plate", lead_time: 1, on_hand: 70,
+     lot: {rule: EOQ, setup_cost: 80, holding_cost: 0.30}}
+  - {code: PAR-901, description: "Hex screw M8x20 (purchased, box of 500)", lead_time: 2, on_hand: 700,
+     lot: {rule: L4L, multiple: 500}}
+  - {code: BAR-910, description: "Flat steel bar 1 1/4 x 3/16 in, metres (6 m bars)", lead_time: 2, on_hand: 260,
+     lot: {rule: L4L, multiple: 6}}
+  - {code: CHP-920, description: "Steel sheet blank 2 mm", lead_time: 3, on_hand: 120, scheduled_receipts: {2: 100},
+     lot: {rule: L4L, min_lot: 100}}
+
+bom:
+  - {parent: SUP-200, child: BASE-210, quantity: 1}
+  - {parent: SUP-200, child: BRA-220, quantity: 2}
+  - {parent: SUP-200, child: PAR-901, quantity: 4}
+  - {parent: CAN-300, child: BRA-220, quantity: 2}
+  - {parent: CAN-300, child: CHP-920, quantity: 1}
+  - {parent: CAN-300, child: PAR-901, quantity: 2}
+  - {parent: BRA-220, child: BAR-910, quantity: 0.8, scrap: 0.05}
+  - {parent: BASE-210, child: CHP-920, quantity: 1}
+
+demand:            # master production schedule (end items), units per week
+  SUP-200: {3: 40, 4: 30, 5: 50, 6: 40, 7: 30, 8: 60}
+  CAN-300: {3: 25, 4: 25, 5: 30, 6: 30, 7: 25, 8: 25}
+
+work_centers:      # available hours per week (week 4 has a holiday on CORTE)
+  - {code: CORTE, hours_per_period: 40, overrides: {4: 32}}
+  - {code: DOBRA, hours_per_period: 40}
+  - {code: SOLDA, hours_per_period: 40}
+  - {code: PINTURA, hours_per_period: 30}
+  - {code: MONTAGEM, hours_per_period: 40}
+
+routings:          # setup hours per order + run hours per unit
+  - {item: BRA-220, work_center: CORTE, setup_hours: 1.0, run_hours_per_unit: 0.05}
+  - {item: BRA-220, work_center: SOLDA, setup_hours: 1.5, run_hours_per_unit: 0.20}
+  - {item: BASE-210, work_center: CORTE, setup_hours: 1.0, run_hours_per_unit: 0.04}
+  - {item: BASE-210, work_center: DOBRA, setup_hours: 2.0, run_hours_per_unit: 0.10}
+  - {item: SUP-200, work_center: PINTURA, setup_hours: 1.0, run_hours_per_unit: 0.12}
+  - {item: SUP-200, work_center: MONTAGEM, setup_hours: 0.5, run_hours_per_unit: 0.15}
+  - {item: CAN-300, work_center: PINTURA, setup_hours: 1.0, run_hours_per_unit: 0.10}
+  - {item: CAN-300, work_center: MONTAGEM, setup_hours: 0.5, run_hours_per_unit: 0.10}

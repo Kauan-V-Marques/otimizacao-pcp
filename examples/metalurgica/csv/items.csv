@@ -1,0 +1,6 @@
+code,description,lead_time,on_hand,safety_stock,lot_rule,lot_quantity,min_lot,multiple,setup_cost,holding_cost
+SUP-200,Shelf bracket,1,20,0,L4L,,,,,
+BRA-220,Welded arm,1,40,10,WW,,,,120,0.4
+BASE-210,Bent base plate,1,15,0,EOQ,,,,80,0.3
+BAR-910,Flat steel bar (m),2,60,0,L4L,,,6,,
+CHP-920,Steel sheet blank,3,120,0,L4L,,100,,,

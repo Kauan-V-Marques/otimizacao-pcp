@@ -1,0 +1,23 @@
+# Synthetic job-shop problem: 8 shop orders, 5 machines, times in hours.
+time_unit: h
+jobs:
+  - {id: OP-01, due: 30, weight: 2, operations: [{machine: CORTE, duration: 4}, {machine: DOBRA, duration: 3},
+      {machine: SOLDA, duration: 5}, {machine: PINTURA, duration: 3}, {machine: MONTAGEM, duration: 2}]}
+  - {id: OP-02, due: 24, weight: 1, operations: [{machine: CORTE, duration: 3}, {machine: SOLDA, duration: 4},
+      {machine: PINTURA, duration: 2}, {machine: MONTAGEM, duration: 1}]}
+  - {id: OP-03, due: 20, weight: 1, operations: [{machine: CORTE, duration: 2}, {machine: SOLDA, duration: 6},
+      {machine: PINTURA, duration: 2}]}
+  - {id: OP-04, due: 28, weight: 1, operations: [{machine: CORTE, duration: 3}, {machine: DOBRA, duration: 4},
+      {machine: PINTURA, duration: 3}]}
+  - {id: OP-05, due: 40, weight: 1, operations: [{machine: CORTE, duration: 4}, {machine: DOBRA, duration: 3},
+      {machine: SOLDA, duration: 5}, {machine: PINTURA, duration: 3}, {machine: MONTAGEM, duration: 2}]}
+  - {id: OP-06, due: 14, weight: 3, operations: [{machine: CORTE, duration: 2}, {machine: SOLDA, duration: 3},
+      {machine: PINTURA, duration: 2}, {machine: MONTAGEM, duration: 1}]}
+  - {id: OP-07, due: 18, weight: 1, release: 2, operations: [{machine: DOBRA, duration: 2}, {machine: SOLDA, duration: 2}]}
+  - {id: OP-08, due: 12, weight: 2, operations: [{machine: SOLDA, duration: 2}, {machine: PINTURA, duration: 1}]}
+
+downtimes:
+  - {machine: DOBRA, start: 10, end: 14, reason: preventive maintenance}
+
+calendars:         # paint booth runs two shifts: 06:00-22:00
+  - {machine: PINTURA, day_length: 24, work: [6, 22], days: 3}
